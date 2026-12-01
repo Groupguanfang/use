@@ -1,0 +1,2 @@
+#!/usr/bin/env sh
+exec < /dev/tty && vp exec git-cz --hook || true

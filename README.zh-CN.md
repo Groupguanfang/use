@@ -68,6 +68,12 @@ ln -s /path/to/use/.p10k.zsh ~/.p10k.zsh
 - **Material Icons for GitHub** —— [material-extensions/material-icons-browser-extension](https://github.com/material-extensions/material-icons-browser-extension)
 - **映间 MARGIN** —— B 站皮肤。[jiuyang5354/bilibili-margin](https://github.com/jiuyang5354/bilibili-margin)
 
+## 提交
+
+这个仓库自己也按这套提交规范走。交互式提交用 `vp run commit`，或者直接
+`git commit`，hook 会帮你打开同样的提示。新克隆的仓库先跑一次
+`vp hooks enable --hooks-dir hooks` 启用 hook。
+
 ## 技能
 
 - `zero-taste` —— 项目规范。lint 和格式化只走 `naily-eslint-config`；JS/TS 项目用 Vite+ 跑任务，

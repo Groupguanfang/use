@@ -72,6 +72,12 @@ The latest stable Chrome, with vertical tabs.
 - **Material Icons for GitHub** — [material-extensions/material-icons-browser-extension](https://github.com/material-extensions/material-icons-browser-extension)
 - **映间 MARGIN** — Bilibili skin. [jiuyang5354/bilibili-margin](https://github.com/jiuyang5354/bilibili-margin)
 
+## Commits
+
+This repo follows its own commit convention. Run `vp run commit` for the
+interactive prompt, or just `git commit` and the hook opens it. On a fresh
+clone, enable the hooks once with `vp hooks enable --hooks-dir hooks`.
+
 ## Skills
 
 - `zero-taste` — project conventions: `naily-eslint-config` as the only
