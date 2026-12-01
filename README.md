@@ -1,0 +1,90 @@
+# use
+
+[English](./README.md) | [简体中文](./README.zh-CN.md)
+
+My taste, written down.
+
+This repository records how I want everything in my digital world to be set up
+and used: editors, language toolchains, linters and formatters, package
+managers, frameworks, project layouts, commit conventions, deployment, and the
+way agents should behave while working inside my projects. It is not a pile of
+random config files: it is how I actually want my projects to look and behave,
+so a project or an agent can follow it instead of guessing.
+
+## Device and Environment
+
+- **Laptop** — MacBook Pro 16-inch, Apple M1 Max, 64 GB, macOS 27.0.1.
+- **Microserver** — Lazycat (懒猫微服), where the self-hosted services I use
+  daily live, including Magpie.
+- **Shell** — zsh on Oh My Zsh with `git`, `zsh-autosuggestions`, and
+  `zsh-syntax-highlighting`, plus Powerlevel10k with instant prompt.
+
+## Router and Network
+
+OpenWrt with LuCI, and Honk doing the split routing: geosite and geoip rules
+decide what goes direct, what goes through a regional group, and what gets
+blocked. The sanitized config is `config.dae` in the repo root; airport
+subscriptions are removed, so fill in your own before applying.
+
+`flclash-override.js` is the matching FlClash override script. It rebuilds the
+proxy groups from the same template, adds the Lazycat client node, and applies
+the DNS and TUN rules on the client side.
+
+> The routing structure is based on [qichiyuhub/rule](https://github.com/qichiyuhub/rule):
+[the mihomo config](https://github.com/qichiyuhub/rule/blob/main/config/mihomo/config/config.yaml)
+and [the honk config](https://github.com/qichiyuhub/rule/blob/main/config/honk/config.dae), thanks for the technique 🙏
+
+```bash
+scp config.dae root@<router>:/etc/honk/config.dae
+ssh root@<router> 'honk-core reload --data-dir /etc/honk/data-vm'
+```
+
+## Shell
+
+The root `.zshrc` and `.p10k.zsh` are the shareable versions of that setup:
+Oh My Zsh, Powerlevel10k, pnpm, Vite+, and the language toolchains. Every block
+checks whether its tool exists first, and machine-local additions belong in
+`~/.zshrc.local` so this file stays portable.
+
+```bash
+# keep the old files around before linking
+mv ~/.zshrc ~/.zshrc.bak
+mv ~/.p10k.zsh ~/.p10k.zsh.bak
+ln -s /path/to/use/.zshrc ~/.zshrc
+ln -s /path/to/use/.p10k.zsh ~/.p10k.zsh
+```
+
+## Editor
+
+- **Editor** — Cursor and Grok build.
+- **Font** — [Maple Mono](https://font.subf.dev/).
+- **Theme** — Monokai, the built-in theme in Cursor, Grok build, and VS Code.
+- **Icon theme** — [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme).
+- **Formatting and linting** — `naily-eslint-config`.
+
+## Browser
+
+The latest stable Chrome, with vertical tabs.
+
+### Extensions
+
+- **Lumno** — new tab page and homepage. [lumno.kubai.design](https://lumno.kubai.design/)
+- **Material Icons for GitHub** — [material-extensions/material-icons-browser-extension](https://github.com/material-extensions/material-icons-browser-extension)
+- **映间 MARGIN** — Bilibili skin. [jiuyang5354/bilibili-margin](https://github.com/jiuyang5354/bilibili-margin)
+
+## Skills
+
+- `zero-taste` — project conventions: `naily-eslint-config` as the only
+  linter/formatter, Vite+ task runner with pnpm, TypeScript 6 + 7 split,
+  Vue/Nuxt + UnoCSS stack, two-space indentation, commitlint/commitizen, and
+  rustfmt when Rust is present.
+
+### Install
+
+```bash
+# install every skill in this repo
+npx skills add Groupguanfang/use
+
+# install a single skill
+npx skills add Groupguanfang/use --skill zero-taste
+```
