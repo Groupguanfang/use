@@ -82,8 +82,9 @@ clone, enable the hooks once with `vp hooks enable --hooks-dir hooks`.
 
 - `zero-taste` — project conventions: `naily-eslint-config` as the only
   linter/formatter, Vite+ task runner with pnpm, TypeScript 6 + 7 split,
-  Vue/Nuxt + UnoCSS stack, two-space indentation, commitlint/commitizen, and
-  rustfmt when Rust is present.
+  Vue/Nuxt + UnoCSS stack, Changesets releases with OIDC trusted publishing,
+  two-space indentation, commitlint/commitizen, and rustfmt when Rust is
+  present.
 
 ### Install
 

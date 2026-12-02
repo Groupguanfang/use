@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "schedule:weekly", "group:allNonMajor"],
+  "labels": ["dependencies"],
+  "rangeStrategy": "bump",
+  "packageRules": [
+    {
+      "matchDepTypes": ["peerDependencies"],
+      "enabled": false
+    }
+  ],
+  "ignoreDeps": ["node"],
+  "postUpdateOptions": ["pnpmDedupe"],
+  "dependencyDashboardTitle": "📦 Dependency Dashboard",
+  "git-submodules": {
+    "enabled": true
+  },
+  "cloneSubmodules": true
+}

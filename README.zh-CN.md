@@ -78,7 +78,8 @@ ln -s /path/to/use/.p10k.zsh ~/.p10k.zsh
 
 - `zero-taste` —— 项目规范。lint 和格式化只走 `naily-eslint-config`；JS/TS 项目用 Vite+ 跑任务，
   包管理器用 pnpm；TypeScript 6 留给 ESLint，类型检查用 TypeScript 7；Vue/Nuxt 配 UnoCSS 那一套；
-  缩进统一两个空格；提交用 commitlint 和 commitizen；有 Rust 就上 rustfmt。
+  发 npm 包用 Changesets 加 OIDC trusted publishing；缩进统一两个空格；提交用 commitlint 和
+  commitizen；有 Rust 就上 rustfmt。
 
 ### 安装
 
