@@ -636,16 +636,23 @@ const sharedTemplate = {
 }
 const zeroOverride = (() => {
   const main = (config) => {
-    const list = value => (Array.isArray(value) ? value : [])
+    const list = value => (Array.isArray(value)
+      ? value
+      : [])
     const object = value =>
-      value && typeof value === 'object' && !Array.isArray(value) ? value : {}
+      value && typeof value === 'object' && !Array.isArray(value)
+        ? value
+        : {}
 
     const upsertByName = (items, additions, names) => {
       const nameSet = new Set(names)
       const kept = list(items).filter(
         item => !item || !nameSet.has(item.name),
       )
-      return [...additions, ...kept]
+      return [
+        ...additions,
+        ...kept,
+      ]
     }
 
     const mergeStrings = (current, additions) => {
@@ -740,7 +747,9 @@ const zeroOverride = (() => {
 
 function main(config) {
   const clone = value => JSON.parse(JSON.stringify(value))
-  const list = value => Array.isArray(value) ? value : []
+  const list = value => Array.isArray(value)
+    ? value
+    : []
   const localNames = ['直连', 'Lazycat Client']
   const localFilter = '^(直连|Lazycat Client)$'
   const groups = clone(sharedTemplate['proxy-groups'])

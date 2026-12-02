@@ -9,7 +9,7 @@
   },
   "packageManager": "pnpm@12.25.1",
   "devDependencies": {
-    "@antfu/eslint-config": "^9.5.1",
+    "@antfu/eslint-config": "^10.0.0",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@commitlint/cz-commitlint": "^21.3.0",
@@ -19,7 +19,7 @@
     "conventional-changelog-conventionalcommits": "^10.4.1",
     "eslint": "^10.16.0",
     "inquirer": "^14.3.1",
-    "naily-eslint-config": "^0.3.0",
+    "naily-eslint-config": "^0.4.0",
     "typescript": "^6.0.3",
     "vite-plus": "^1.8.0"
   }

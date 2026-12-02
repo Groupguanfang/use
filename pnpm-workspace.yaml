@@ -1,6 +1,6 @@
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
-  - naily-eslint-config@0.3.0
+  - naily-eslint-config@0.4.0
 
 trustPolicy: no-downgrade
 trustPolicyExclude:
