@@ -1,0 +1,9 @@
+minimumReleaseAgeExcludePrune: true
+minimumReleaseAgeExclude:
+  - naily-eslint-config@0.3.0
+
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  - tsrs@7.1.0-beta.tsrs4
+
+shellEmulator: true
