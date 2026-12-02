@@ -2,6 +2,8 @@
 //   https://github.com/qichiyuhub/rule/blob/main/config/mihomo/config/config.yaml
 //   https://github.com/qichiyuhub/rule/blob/main/config/honk/config.dae
 
+const enableIPv6 = false
+
 const sharedRuleMetadata = {
   source: 'https://github.com/qichiyuhub/rule/blob/main/config/mihomo/config/config.yaml',
   snapshotDate: '2026-11-16',
@@ -691,8 +693,9 @@ const zeroOverride = (() => {
     )
 
     // ===== DNS =====
+    config.ipv6 = enableIPv6
     config.dns = object(config.dns)
-    config.dns.ipv6 = true
+    config.dns.ipv6 = enableIPv6
 
     config.dns['fake-ip-filter'] = mergeStrings(
       config.dns['fake-ip-filter'],
@@ -726,19 +729,19 @@ const zeroOverride = (() => {
     )
 
     // ===== Rules =====
-    config.rules = list(config.rules)
-
-    const rules = [
+    const priorityRules = [
+      'PROCESS-NAME,WeChat,DIRECT',
+      'PROCESS-NAME,WeChatAppEx,DIRECT',
+      'PROCESS-NAME,WeChatAppEx Helper,DIRECT',
+      'PROCESS-NAME,WeChatAppEx Helper (Renderer),DIRECT',
+      'PROCESS-NAME,WeChatHelper,DIRECT',
       'DOMAIN-KEYWORD,heiyu.space,Lazycat',
       'IP-CIDR6,fc03:1136:3800::/40,Lazycat,no-resolve',
     ]
-
-    for (let i = rules.length - 1; i >= 0; i--) {
-      const rule = rules[i]
-      if (!config.rules.includes(rule)) {
-        config.rules.unshift(rule)
-      }
-    }
+    config.rules = [
+      ...priorityRules,
+      ...list(config.rules).filter(rule => !priorityRules.includes(rule)),
+    ]
 
     return config
   }

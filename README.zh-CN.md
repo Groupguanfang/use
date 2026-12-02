@@ -23,6 +23,8 @@ OpenWrt + LuCI，分流交给 Honk：geosite / geoip 规则决定哪些直连、
 
 `flclash-override.js` 是对应的 FlClash 覆写脚本：用同一套模板重建代理组，
 加上懒猫客户端，并在客户端侧配置 DNS 和 TUN 规则。
+在 macOS 上，微信和它的辅助进程优先直连。进程匹配用默认的 `strict` 就行。
+脚本默认关闭 FlClash 内核和 DNS 的 IPv6。需要 IPv6 的话，把脚本开头的 `enableIPv6` 改成 `true`。
 
 > 分流结构参考了 [qichiyuhub/rule](https://github.com/qichiyuhub/rule)：
 [mihomo 配置](https://github.com/qichiyuhub/rule/blob/main/config/mihomo/config/config.yaml)

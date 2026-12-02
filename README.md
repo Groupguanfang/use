@@ -29,6 +29,9 @@ subscriptions are removed, so fill in your own before applying.
 `flclash-override.js` is the matching FlClash override script. It rebuilds the
 proxy groups from the same template, adds the Lazycat client node, and applies
 the DNS and TUN rules on the client side.
+On macOS, WeChat and its helpers go direct with the default `strict` process
+matching mode. The override disables IPv6 for both the FlClash core and DNS by
+default. Set `enableIPv6` to `true` at the top of the script if you use IPv6.
 
 > The routing structure is based on [qichiyuhub/rule](https://github.com/qichiyuhub/rule):
 [the mihomo config](https://github.com/qichiyuhub/rule/blob/main/config/mihomo/config/config.yaml)
