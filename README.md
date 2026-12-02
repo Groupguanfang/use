@@ -2,14 +2,14 @@
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
-My taste, written down.
+Stuff I've used across my digital world, and how I use and configure it, all in
+one place.
 
-This repository records how I want everything in my digital world to be set up
-and used: editors, language toolchains, linters and formatters, package
-managers, frameworks, project layouts, commit conventions, deployment, and the
-way agents should behave while working inside my projects. It is not a pile of
-random config files: it is how I actually want my projects to look and behave,
-so a project or an agent can follow it instead of guessing.
+Editors, language toolchains, linting and formatting, package managers, project
+structure, commit conventions, deployment — whatever I use day to day is
+recorded here. When I start a new project or put an agent to work, it can follow
+this instead of me explaining it all over again. What's written down is what I
+actually use.
 
 ## Device and Environment
 
@@ -60,7 +60,7 @@ ln -s /path/to/use/.p10k.zsh ~/.p10k.zsh
 - **Font** — [Maple Mono](https://font.subf.dev/).
 - **Theme** — Monokai, the built-in theme in Cursor, Grok build, and VS Code.
 - **Icon theme** — [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme).
-- **Formatting and linting** — `naily-eslint-config`.
+- **Formatting and linting** — [`naily-eslint-config`](https://github.com/groupguanfang/eslint-config).
 
 ## Browser
 

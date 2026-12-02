@@ -2,14 +2,11 @@
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
-赛博世界里我用过的东西，该怎么用、怎么配，都记在这儿。
+赛博世界里我用过的东西，该怎么用、怎么配，都在这儿了。
 
-这个仓库记的是我平时的一套习惯：编辑器怎么设置，用哪些语言工具链，lint 和格式化交给谁，
-包管理器用哪个，框架怎么搭，项目目录怎么分，提交信息怎么写，部署走什么流程，还有 agent
-在我的项目里干活时该守哪些规矩。
-
-它不是把一堆配置文件堆在一起，而是我想要的项目的实际样子。新项目或者 agent 直接按这里来，
-不用每次重新问一遍。
+编辑器、语言工具链、lint 和格式化、包管理器、项目结构、提交规范、部署流程，
+我平时怎么用的这里全记下了。开新项目或者让 agent 干活的时候照着来，懒得
+每次重新交代一遍，写下来的，都是我自己实际在用的那套。
 
 ## 设备和环境
 
@@ -56,7 +53,7 @@ ln -s /path/to/use/.p10k.zsh ~/.p10k.zsh
 - **字体** —— [Maple Mono](https://font.subf.dev/)。
 - **主题** —— Monokai，Cursor / Grok build / VS Code 自带的那套。
 - **图标主题** —— [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme)。
-- **格式化和 lint** —— `naily-eslint-config`。
+- **格式化和 lint** —— [`naily-eslint-config`](https://github.com/groupguanfang/eslint-config)。
 
 ## 浏览器
 
